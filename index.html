@@ -3,355 +3,319 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>EGO PRO: Solicitud de Cita</title>
+    <title>Una invitación especial para ti ❤️</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        * {
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;600;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
         :root {
-            --cyber-pink: #ff2a6d;
-            --cyber-pink-hover: #ff5c8d;
-            --ego-dark: #121212;
-            --ego-panel: #1e1e1e;
+            --bg-cream: #fff8f9;
+            --rose-primary: #e11d48;
+            --rose-soft: #ffe4e6;
+            --rose-border: #fecdd3;
+            --text-dark: #4c0519;
+            --text-muted: #881337;
+            --gold-accent: #d97706;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--ego-dark);
-            background-image: 
-                linear-gradient(rgba(255, 42, 109, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 42, 109, 0.05) 1px, transparent 1px);
-            background-size: 30px 30px;
-            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 50%, #fffbeb 100%);
+            color: var(--text-dark);
             overflow-x: hidden;
             -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
             user-select: none;
+            position: relative;
         }
 
-        .tech-font {
-            font-family: 'Rajdhani', sans-serif;
+        .serif-font {
+            font-family: 'Playfair Display', serif;
         }
 
-        /* EGO Pro glowing effects and animations */
-        .glow-text {
-            text-shadow: 0 0 10px rgba(255, 42, 109, 0.5);
-        }
-
+        /* Animación suave de entrada */
         .fade-in {
-            animation: fadeInTech 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            animation: fadeInSoft 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         
-        @keyframes fadeInTech {
-            from { opacity: 0; transform: scale(0.98) translateY(10px); filter: blur(4px); }
-            to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+        @keyframes fadeInSoft {
+            from { opacity: 0; transform: translateY(15px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        /* EGO Buttons */
-        .btn-ego {
-            background-color: var(--cyber-pink);
-            color: #fff;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 15px rgba(255, 42, 109, 0.3);
+        /* Latido suave para el corazón principal */
+        .heartbeat {
+            animation: heartBeat 2s infinite ease-in-out;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+
+        /* Corazones flotantes de fondo */
+        .floating-hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-particle {
+            position: absolute;
+            bottom: -30px;
+            color: rgba(244, 63, 94, 0.18);
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+        }
+
+        /* Tarjeta principal estilo carta */
+        .love-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 2px solid #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 20px 45px rgba(225, 29, 72, 0.12), 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Botones románticos */
+        .btn-love {
+            background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+            color: #ffffff;
+            border-radius: 9999px;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 20px rgba(225, 29, 72, 0.28);
             cursor: pointer;
             touch-action: manipulation;
             position: relative;
             z-index: 50;
+            font-size: 16px !important;
+            padding: 14px 28px !important;
+            min-width: 155px;
         }
 
-        .btn-ego:hover, .btn-ego:active {
-            background-color: var(--cyber-pink-hover);
-            box-shadow: 0 0 20px rgba(255, 42, 109, 0.7);
-            transform: translateY(-2px);
+        .btn-love:hover, .btn-love:active {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(225, 29, 72, 0.38);
         }
 
-        .btn-secondary {
-            background-color: #333;
-            color: #aaa;
-            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-            transition: all 0.2s ease;
+        .btn-no-soft {
+            background-color: #fff1f2;
+            color: #9f1239;
+            border: 1.5px solid #fecdd3;
+            border-radius: 9999px;
+            transition: transform 0.22s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             cursor: pointer;
             touch-action: manipulation;
-        }
-
-        /* Container for the runaway button */
-        #btn-container {
-        :root {
-            --ego-green: #76bc21;
-            --ego-green-hover: #86d626;
-            --ego-dark: #121212;
-            --ego-panel: #1e1e1e;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--ego-dark);
-            background-image: 
-                linear-gradient(rgba(118, 188, 33, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(118, 188, 33, 0.05) 1px, transparent 1px);
-            background-size: 30px 30px;
-            color: #ffffff;
-            overflow-x: hidden;
-        }
-
-        .tech-font {
-            font-family: 'Rajdhani', sans-serif;
-        }
-
-        #btn-no {
+            font-size: 15px !important;
+            padding: 13px 26px !important;
+            min-width: 135px;
             position: relative;
-            transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             z-index: 20;
         }
 
-        /* Panel Styling */
-        .ego-panel {
-            background: linear-gradient(145deg, var(--ego-panel), #161616);
-            border: 1px solid #333;
-            border-top: 4px solid var(--cyber-pink);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.05);
+        #btn-container {
+            position: relative;
+            min-height: 75px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.85rem;
+            margin-top: 1.75rem;
         }
 
-        /* Diagnostics Bar */
-        .diagnostics {
-            background: repeating-linear-gradient(
-                45deg,
-                transparent,
-                transparent 10px,
-                rgba(255, 42, 109, 0.15) 10px,
-                rgba(255, 42, 109, 0.15) 20px
-            );
-            height: 4px;
-            width: 100%;
-            margin-bottom: 1rem;
+        /* Opciones de comida */
+        .food-card {
+            background: #fffafb;
+            border: 2px solid #ffe4e6;
+            border-radius: 22px;
+            transition: all 0.3s ease;
+            cursor: pointer;
         }
 
-        /* FIX DE SEGURIDAD PARA MÓVILES (iOS/WhatsApp) */
+        .food-card:hover, .food-card:active {
+            background: #fff1f2;
+            border-color: #f43f5e;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(244, 63, 94, 0.14);
+        }
+
         .hidden { display: none !important; }
-        .btn-ego, .btn-secondary { font-size: 16px !important; padding: 12px 24px !important; min-width: 140px; }
     </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-4">
 
-    <main class="ego-panel p-6 md:p-10 rounded-xl max-w-lg w-full text-center relative z-10 fade-in">
+    <!-- Corazones flotantes decorativos -->
+    <div class="floating-hearts" id="hearts-bg"></div>
+
+    <main class="love-card p-7 md:p-10 max-w-md w-full text-center relative z-10 fade-in">
         
-        <!-- UI Header details -->
-        <div class="flex justify-between items-center mb-6 border-b border-gray-800 pb-2">
-            <span class="text-xs text-gray-500 font-mono tracking-widest">SYS.LOVE // V.2.0</span>
-            <div class="flex gap-1">
-                <div class="w-2 h-2 bg-[#ff2a6d] rounded-full animate-pulse"></div>
-                <div class="w-2 h-2 bg-[#ff2a6d] rounded-full opacity-50"></div>
-                <div class="w-2 h-2 bg-[#ff2a6d] rounded-full opacity-25"></div>
-            </div>
+        <!-- Etiqueta superior delicada -->
+        <div class="inline-flex items-center gap-1.5 bg-rose-50 border border-rose-200 px-3.5 py-1 rounded-full mb-5">
+            <span class="text-xs font-semibold text-rose-600 tracking-wide">✨ Viernes 11 de Diciembre • 7:30 PM ✨</span>
         </div>
-        <div class="diagnostics"></div>
         
         <!-- PANTALLA 1: INVITACIÓN -->
         <div id="screen-intro">
             <div class="mb-4 flex justify-center">
-                <svg width="64" height="64" xmlns="http://www.w3.org/2000/svg" class="text-[#ff2a6d]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                </svg>
+                <div class="w-16 h-16 rounded-full bg-rose-100 flex items-center justify-center heartbeat shadow-inner">
+                    <span class="text-3xl">💌</span>
+                </div>
             </div>
-            <h1 class="tech-font text-3xl md:text-4xl font-bold text-white mb-2 tracking-tight">ALERTA DE SISTEMA</h1>
-            <h2 class="text-xl text-[#ff2a6d] font-semibold mb-6 uppercase tracking-wider glow-text">Hola hermosa ❤️</h2>
             
-            <div class="bg-black/50 border border-gray-800 p-4 rounded-lg text-left mb-6">
-                <p class="text-sm text-gray-400 font-mono mb-2">> Analizando requerimientos de usuario...</p>
-                <p class="text-md text-gray-300 font-medium">
-                    Tengo una pregunta muy importante para ti.
+            <h1 class="serif-font text-3xl md:text-4xl font-bold text-rose-950 mb-2">
+                Hola, hermosa ❤️
+            </h1>
+            <p class="text-sm text-rose-600 font-medium mb-6">
+                Tengo una invitación muy especial para ti...
+            </p>
+            
+            <div class="bg-rose-50/70 border border-rose-100 p-5 rounded-2xl mb-6">
+                <p class="text-rose-900 text-base leading-relaxed mb-2">
+                    Me encantaría que celebremos juntos antes de Navidad con una noche bonita solo para los dos.
                 </p>
-                <p class="text-lg text-white mt-3 font-semibold border-l-2 border-[#ff2a6d] pl-3">
-                    ¿Quieres salir conmigo este sábado 20 de junio al cine?
+                <p class="serif-font text-xl text-rose-950 font-semibold mt-3">
+                    ¿Quieres ir a nuestra cena pre-navideña este viernes 11 de diciembre a las 7:30 p.m., saliendo del trabajo? 🎄✨
                 </p>
             </div>
             
             <div id="btn-container" class="w-full">
-                <button onclick="nextScreen('screen-movies')" class="btn-ego font-bold py-3 px-8 shadow-lg">
-                    [ CONFIRMAR SÍ ] 😍
+                <button onclick="nextScreen('screen-food')" class="btn-love font-bold">
+                    ¡Sí, claro que sí! 😍
                 </button>
-                <button id="btn-no" onmouseover="moveButton(event)" ontouchstart="moveButton(event)" onclick="moveButton(event)" class="btn-secondary font-bold py-3 px-8 shadow">
-                    DENEGAR
+                <button id="btn-no" onmouseover="moveButton(event)" ontouchstart="moveButton(event)" onclick="moveButton(event)" class="btn-no-soft font-semibold">
+                    No puedo 🙈
                 </button>
             </div>
         </div>
 
-        <!-- PANTALLA 2: ELECCIÓN DE PELÍCULA -->
-        <div id="screen-movies" class="hidden">
-            <h2 class="tech-font text-3xl font-bold text-white mb-2 uppercase">Protocolo Aceptado</h2>
-            <p class="text-md text-[#ff2a6d] mb-6 font-mono">> Seleccione el parámetro visual (Película):</p>
+        <!-- PANTALLA 2: ELECCIÓN DE COMIDA -->
+        <div id="screen-food" class="hidden">
+            <div class="text-3xl mb-2">🥰</div>
+            <h2 class="serif-font text-3xl font-bold text-rose-950 mb-2">¡Qué emoción!</h2>
+            <p class="text-sm text-rose-700 mb-6">
+                Ahora elige qué se te antoja más para nuestra cena de las 7:30 p.m.:
+            </p>
             
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <!-- Opción 1: Scary Movie -->
-                <div onclick="selectMovie('Scary Movie')" class="cursor-pointer group relative overflow-hidden rounded-lg border border-gray-700 hover:border-[#ff2a6d] transition-all duration-300 bg-gray-900 h-40 flex flex-col items-center justify-center">
-                    <div class="absolute inset-0 bg-[#ff2a6d]/5 group-hover:bg-[#ff2a6d]/20 transition-all duration-300"></div>
-                    <span class="text-4xl mb-2 relative z-10 filter grayscale group-hover:grayscale-0 transition-all">👻</span>
-                    <h3 class="text-xl tech-font font-bold text-white relative z-10 uppercase tracking-widest group-hover:text-[#ff2a6d] transition-colors">Scary Movie</h3>
+                <!-- Opción 1: Sushi -->
+                <div onclick="selectFood('Sushi 🍣')" class="food-card p-6 flex flex-col items-center justify-center group">
+                    <span class="text-5xl mb-3 transition-transform duration-300 group-hover:scale-110">🍣</span>
+                    <h3 class="serif-font text-2xl font-bold text-rose-950 group-hover:text-rose-600 transition-colors">Sushi</h3>
+                    <span class="text-xs text-rose-500 mt-1 font-medium">Rollitos y algo rico</span>
                 </div>
                 
-                <!-- Opción 2: La Obsesión -->
-                <div onclick="selectMovie('La Obsesión')" class="cursor-pointer group relative overflow-hidden rounded-lg border border-gray-700 hover:border-[#ff2a6d] transition-all duration-300 bg-gray-900 h-40 flex flex-col items-center justify-center">
-                    <div class="absolute inset-0 bg-[#ff2a6d]/5 group-hover:bg-[#ff2a6d]/20 transition-all duration-300"></div>
-                    <span class="text-4xl mb-2 relative z-10 filter grayscale group-hover:grayscale-0 transition-all">💔</span>
-                    <h3 class="text-xl tech-font font-bold text-white relative z-10 uppercase tracking-widest group-hover:text-[#ff2a6d] transition-colors">La Obsesión</h3>
+                <!-- Opción 2: Comida Italiana -->
+                <div onclick="selectFood('Comida Italiana 🍝')" class="food-card p-6 flex flex-col items-center justify-center group">
+                    <span class="text-5xl mb-3 transition-transform duration-300 group-hover:scale-110">🍝</span>
+                    <h3 class="serif-font text-2xl font-bold text-rose-950 group-hover:text-rose-600 transition-colors">Italiana</h3>
+                    <span class="text-xs text-rose-500 mt-1 font-medium">Pasta, pizza y vino</span>
                 </div>
             </div>
         </div>
 
-        <!-- PANTALLA 3: ELECCIÓN DE HORARIO -->
-        <div id="screen-schedules" class="hidden">
-            <button onclick="goBack('screen-movies', 'screen-schedules')" class="text-gray-500 hover:text-[#ff2a6d] text-xs font-mono mb-6 flex items-center justify-center w-full transition-colors uppercase tracking-wider">
-                <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" class="mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
-                Regresar a selección
-            </button>
-            
-            <h2 class="tech-font text-2xl font-bold text-white mb-1 uppercase">Sincronización de Tiempo</h2>
-            <p class="text-sm text-gray-400 mb-6 font-mono">> Película: <span id="movie-name-display" class="text-[#ff2a6d] font-bold"></span></p>
-            
-            <div id="schedules-container" class="flex flex-col gap-3">
-                <!-- Se llena dinámicamente con JS -->
-            </div>
-        </div>
-
-        <!-- PANTALLA 4: CONFIRMACIÓN -->
+        <!-- PANTALLA 3: CONFIRMACIÓN -->
         <div id="screen-success" class="hidden">
             <div class="mb-4 flex justify-center">
-                <div class="w-20 h-20 rounded-full border-4 border-[#ff2a6d] flex items-center justify-center bg-[#ff2a6d]/10">
-                    <svg width="40" height="40" xmlns="http://www.w3.org/2000/svg" class="text-[#ff2a6d]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
-                    </svg>
+                <div class="w-20 h-20 rounded-full bg-rose-100 border-4 border-white shadow-md flex items-center justify-center heartbeat">
+                    <span class="text-4xl">💖</span>
                 </div>
             </div>
-            <h2 class="tech-font text-3xl font-bold text-white mb-2 uppercase glow-text">Misión Confirmada 💖</h2>
-            <p class="text-gray-400 text-sm font-mono mb-6">> Sistema sincronizado exitosamente.</p>
+            
+            <h2 class="serif-font text-3xl font-bold text-rose-950 mb-1">¡Cita Confirmada!</h2>
+            <p class="text-sm text-rose-600 mb-6">Ya quedó agendado nuestro momento especial 🎄</p>
 
-            <div class="bg-black/60 border border-gray-700 rounded-lg p-6 mb-6 text-left relative overflow-hidden">
-                <!-- Decorative tech lines -->
-                <div class="absolute left-0 top-0 w-1 h-full bg-[#ff2a6d]"></div>
+            <div class="bg-gradient-to-br from-rose-50 to-amber-50/60 border border-rose-200/80 rounded-2xl p-6 mb-6 text-left shadow-sm relative">
+                <div class="mb-3.5 border-b border-rose-200/60 pb-2.5">
+                    <span class="text-xs text-rose-500 font-semibold uppercase tracking-wider block">Ocasión</span>
+                    <span class="text-base font-bold text-rose-950">Nuestra Cena Pre-Navideña ✨</span>
+                </div>
+
+                <div class="mb-3.5 border-b border-rose-200/60 pb-2.5">
+                    <span class="text-xs text-rose-500 font-semibold uppercase tracking-wider block">Fecha y Hora</span>
+                    <span class="text-base font-bold text-rose-950">Viernes 11 de Diciembre • 7:30 p.m.</span>
+                    <span class="text-xs text-rose-600 block mt-0.5">(Saliendo del trabajo)</span>
+                </div>
                 
-                <p class="text-gray-500 text-xs font-mono uppercase mb-1">FECHA DE EJECUCIÓN:</p>
-                <p class="text-lg font-bold text-white mb-4">Sábado 20 de Junio</p>
-                
-                <p class="text-gray-500 text-xs font-mono uppercase mb-1">OBJETIVO (PELÍCULA):</p>
-                <p id="final-movie" class="text-lg font-bold text-[#ff2a6d] mb-4 uppercase tracking-wide"></p>
-                
-                <p class="text-gray-500 text-xs font-mono uppercase mb-1">COORDENADAS DE TIEMPO:</p>
-                <p id="final-schedule" class="text-lg font-bold text-white"></p>
+                <div>
+                    <span class="text-xs text-rose-500 font-semibold uppercase tracking-wider block">Antojo Elegido</span>
+                    <span id="final-food" class="serif-font text-xl font-bold text-rose-600"></span>
+                </div>
             </div>
-            <p class="text-md text-gray-300 font-medium">
-                ¡Me haces muy feliz! Te veo ese día 😘
+            
+            <p class="text-base text-rose-900 font-medium mb-5">
+                Me haces muy feliz. ¡Nos vemos el viernes 11 a las 7:30 para pasar una noche increíble juntos! 😘❤️
             </p>
+
+            <button onclick="goBack('screen-food', 'screen-success')" class="text-xs text-rose-400 hover:text-rose-600 underline font-medium">
+                Cambiar elección de comida
+            </button>
         </div>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <script>
-        // Datos exactos proporcionados
-        const movieData = {
-            'Scary Movie': [
-                { time: '8:30 PM', desc: 'Nuevo Sur VIP (Subtitulada)' },
-                { time: '7:10 PM', desc: 'Cine Normal Nuevo Sur (Español)' }
-            ],
-            'La Obsesión': [
-                { time: '4:40 PM', desc: 'Nuevo Sur Normal' },
-                { time: '9:25 PM', desc: 'Nuevo Sur Normal' },
-                { time: '9:55 PM', desc: 'Nuevo Sur Normal' }
-            ]
-        };
-
-        let selectedMovie = '';
-
-        // Función para cambiar pantallas con la animación estilo tech
-        function showScreen(screenId) {
-            const screens = ['screen-intro', 'screen-movies', 'screen-schedules', 'screen-success'];
-            screens.forEach(id => {
-                const el = document.getElementById(id);
-                if (id === screenId) {
-                    el.classList.remove('hidden');
-                    // Reiniciar la animación
-                    el.classList.remove('fade-in');
-                    void el.offsetWidth; // trigger reflow
-                    el.classList.add('fade-in');
-                } else {
-                    el.classList.add('hidden');
-                }
-            });
+        // Generar corazones flotantes suaves en el fondo
+        function createFloatingHearts() {
+            const container = document.getElementById('hearts-bg');
+            const symbols = ['❤️', '💖', '✨', '💕'];
+            for (let i = 0; i < 14; i++) {
+                const el = document.createElement('div');
+                el.className = 'heart-particle';
+                el.innerText = symbols[i % symbols.length];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 14 + 12) + 'px';
+                el.style.animationDuration = (Math.random() * 8 + 9) + 's';
+                el.style.animationDelay = (Math.random() * 6) + 's';
+                container.appendChild(el);
+            }
         }
+        createFloatingHearts();
 
         function nextScreen(screenId) {
-            showScreen(screenId);
+            document.getElementById('screen-intro').classList.add('hidden');
+            document.getElementById('screen-food').classList.add('hidden');
+            document.getElementById('screen-success').classList.add('hidden');
+
+            const next = document.getElementById(screenId);
+            next.classList.remove('hidden');
+            next.classList.add('fade-in');
         }
 
-        function goBack(toScreen, fromScreen) {
-            showScreen(toScreen);
+        function goBack(targetId, currentId) {
+            document.getElementById(currentId).classList.add('hidden');
+            const target = document.getElementById(targetId);
+            target.classList.remove('hidden');
+            target.classList.add('fade-in');
         }
 
-        // Lógica del botón "No" que huye adaptada para móvil
+        // Botón "No puedo" que se escapa
         function moveButton(e) {
-            // Prevenir click en iOS/móviles
-            if (e && e.type === 'touchstart') {
-                e.preventDefault();
-            }
-
+            if (e) e.preventDefault();
             const btn = document.getElementById('btn-no');
-            
-            // Limitación de movimiento para mantenerlo dentro del panel
-            const maxMoveX = window.innerWidth > 400 ? 100 : 60;
-            const maxMoveY = window.innerHeight > 600 ? 60 : 40;
-            
-            const x = (Math.random() - 0.5) * 2 * maxMoveX; 
-            const y = (Math.random() - 0.5) * 2 * maxMoveY;
-            
-            btn.style.transform = `translate(${x}px, ${y}px)`;
+            const maxX = Math.min(window.innerWidth * 0.28, 110);
+            const maxY = 85;
+
+            const randomX = (Math.random() - 0.5) * 2 * maxX;
+            const randomY = (Math.random() - 0.5) * 2 * maxY;
+
+            btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
         }
 
-        // Selección de película
-        function selectMovie(movie) {
-            selectedMovie = movie;
-            document.getElementById('movie-name-display').innerText = movie.toUpperCase();
-            
-            const container = document.getElementById('schedules-container');
-            container.innerHTML = ''; 
-            
-            movieData[movie].forEach(schedule => {
-                const btn = document.createElement('button');
-                btn.className = "w-full text-left bg-black border border-gray-700 hover:border-[#ff2a6d] p-4 transition-all duration-200 group relative flex items-center justify-between";
-                // EGO specific clip path for buttons
-                btn.style.clipPath = "polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)";
-                
-                btn.innerHTML = `
-                    <div>
-                        <span class="block text-xl tech-font font-bold text-white group-hover:text-[#ff2a6d] transition-colors">${schedule.time}</span>
-                        <span class="block text-xs text-gray-500 font-mono mt-1 uppercase">${schedule.desc}</span>
-                    </div>
-                    <span class="text-[#ff2a6d] opacity-0 group-hover:opacity-100 transform translate-x-[-10px] group-hover:translate-x-0 transition-all duration-300">
-                        <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
-                        </svg>
-                    </span>
-                `;
-                btn.onclick = () => finishSelection(schedule);
-                container.appendChild(btn);
-            });
-            
-            nextScreen('screen-schedules');
-        }
-
-        // Confirmación Final
-        function finishSelection(schedule) {
-            document.getElementById('final-movie').innerText = selectedMovie;
-            document.getElementById('final-schedule').innerText = `${schedule.time} // ${schedule.desc}`;
-            
+        // Selección de comida y confeti romántico
+        function selectFood(food) {
+            document.getElementById('final-food').innerText = food;
             nextScreen('screen-success');
             
-            // Confeti con colores cibernéticos románticos (Rosa neón, Blanco, Rosa claro)
-            const duration = 3000;
+            const duration = 3200;
             const end = Date.now() + duration;
 
             (function frame() {
@@ -360,14 +324,14 @@
                     angle: 60,
                     spread: 55,
                     origin: { x: 0 },
-                    colors: ['#ff2a6d', '#ffffff', '#ff668f']
+                    colors: ['#f43f5e', '#fb7185', '#fcd34d', '#ffffff']
                 });
                 confetti({
                     particleCount: 5,
                     angle: 120,
                     spread: 55,
                     origin: { x: 1 },
-                    colors: ['#ff2a6d', '#ffffff', '#ff668f']
+                    colors: ['#f43f5e', '#fb7185', '#fcd34d', '#ffffff']
                 });
 
                 if (Date.now() < end) {
